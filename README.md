@@ -159,7 +159,8 @@ All values in them are invented.
 ## Trademarks and licence
 
 Vodafone, Vodafone Automotive, Cobra and My Connected Vehicle are trademarks of their
-owners and are used here only to say what this integration works with. The icon is
-original work and not a Vodafone logo.
+owners and are used here only to say what this integration works with. The Vodafone
+logo shown as the integration's icon belongs to Vodafone. It is there only so you can
+recognise the service, and it is not covered by the licence below.
 
 Released under the [MIT licence](LICENSE).
