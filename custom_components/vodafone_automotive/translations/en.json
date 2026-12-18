@@ -1,0 +1,200 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "My Connected Vehicle",
+        "description": "Use the same login as in the app of Vodafone Automotive.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "description": "The server no longer accepts the login. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The server refused the login. Check whether it works in the app.",
+      "cannot_connect": "Cannot reach the server",
+      "no_vehicles": "This account has no vehicles",
+      "unknown": "Unexpected answer from the server, see the log"
+    },
+    "abort": {
+      "already_configured": "This account is already set up",
+      "reauth_successful": "Logged in again"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Update interval",
+          "enable_controls": "Enable controls",
+          "mode_duration": "Duration of garage and transport mode"
+        },
+        "data_description": {
+          "enable_controls": "Adds a locate button and switches for garage and transport mode. These contact the car and can use SMS credit. While such a mode is on, theft alarms are suppressed."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "engine": {
+        "name": "Engine"
+      },
+      "theft": {
+        "name": "Theft"
+      },
+      "engine_lock": {
+        "name": "Engine lock"
+      },
+      "garage_mode": {
+        "name": "Garage mode"
+      },
+      "transport_mode": {
+        "name": "Transport mode"
+      },
+      "protection_off": {
+        "name": "Protection suspended"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Locate now"
+      }
+    },
+    "event": {
+      "alert": {
+        "name": "Alert",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "theft_alert": "Theft alert",
+              "theft_declared": "Theft declared",
+              "intrusion": "Intrusion",
+              "unauthorised_movement": "Unauthorised movement",
+              "ignition_on": "Ignition on",
+              "device_tampering": "Device tampering",
+              "gps_tampering": "GPS antenna tampering",
+              "gsm_jamming": "GSM jamming",
+              "crash": "Crash detected",
+              "panic_button": "Panic button",
+              "speed_limit_exceeded": "Speed limit exceeded",
+              "geofence_entered": "Geofence entered",
+              "geofence_left": "Geofence left",
+              "vehicle_battery_low": "Vehicle battery low",
+              "backup_battery_low": "Backup battery low",
+              "driver_card_battery_low": "Driver card battery low",
+              "device_health": "Device health check",
+              "garage_mode_still_on": "Garage mode still on",
+              "transport_mode_still_on": "Transport mode still on",
+              "special_mode_still_on": "Special mode still on",
+              "protection_still_off": "Protection still off",
+              "arm_command_expired": "Arming failed",
+              "disarm_command_expired": "Disarming failed",
+              "personal_code": "Personal code sent",
+              "welcome": "Welcome message",
+              "other": "Other"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "protection": {
+        "name": "Protection",
+        "state": {
+          "set": "Armed",
+          "unset": "Disarmed",
+          "arming": "Arming",
+          "disarming": "Disarming"
+        }
+      },
+      "vehicle_battery": {
+        "name": "Vehicle battery"
+      },
+      "backup_battery": {
+        "name": "Backup battery"
+      },
+      "mileage_raw": {
+        "name": "Mileage (raw value)"
+      },
+      "gsm_signal": {
+        "name": "GSM signal"
+      },
+      "last_contact": {
+        "name": "Last contact"
+      },
+      "position_time": {
+        "name": "Position time"
+      },
+      "last_alert": {
+        "name": "Last alert",
+        "state": {
+          "theft_alert": "Theft alert",
+          "theft_declared": "Theft declared",
+          "intrusion": "Intrusion",
+          "unauthorised_movement": "Unauthorised movement",
+          "ignition_on": "Ignition on",
+          "device_tampering": "Device tampering",
+          "gps_tampering": "GPS antenna tampering",
+          "gsm_jamming": "GSM jamming",
+          "crash": "Crash detected",
+          "panic_button": "Panic button",
+          "speed_limit_exceeded": "Speed limit exceeded",
+          "geofence_entered": "Geofence entered",
+          "geofence_left": "Geofence left",
+          "vehicle_battery_low": "Vehicle battery low",
+          "backup_battery_low": "Backup battery low",
+          "driver_card_battery_low": "Driver card battery low",
+          "device_health": "Device health check",
+          "garage_mode_still_on": "Garage mode still on",
+          "transport_mode_still_on": "Transport mode still on",
+          "special_mode_still_on": "Special mode still on",
+          "protection_still_off": "Protection still off",
+          "arm_command_expired": "Arming failed",
+          "disarm_command_expired": "Disarming failed",
+          "personal_code": "Personal code sent",
+          "welcome": "Welcome message",
+          "other": "Other"
+        }
+      },
+      "last_trip_end": {
+        "name": "Last trip ended"
+      },
+      "last_trip_distance": {
+        "name": "Last trip distance"
+      },
+      "last_trip_duration": {
+        "name": "Last trip duration"
+      },
+      "last_trip_top_speed": {
+        "name": "Last trip top speed"
+      }
+    },
+    "switch": {
+      "garage_mode_switch": {
+        "name": "Garage mode"
+      },
+      "transport_mode_switch": {
+        "name": "Transport mode"
+      }
+    }
+  },
+  "exceptions": {
+    "car_offline": {
+      "message": "The tracking device is offline. Switch on the engine first."
+    },
+    "quota_exceeded": {
+      "message": "The SMS credit is used up"
+    },
+    "command_failed": {
+      "message": "The command failed: {error}"
+    }
+  }
+}

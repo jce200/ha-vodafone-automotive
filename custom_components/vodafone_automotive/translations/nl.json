@@ -1,0 +1,200 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "My Connected Vehicle",
+        "description": "Gebruik dezelfde inloggegevens als in de app van Vodafone Automotive.",
+        "data": {
+          "username": "Gebruikersnaam",
+          "password": "Wachtwoord"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw inloggen",
+        "description": "De server accepteert de login niet meer. Vul het huidige wachtwoord in.",
+        "data": {
+          "password": "Wachtwoord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "De server weigert de login. Controleer of het in de app wel werkt.",
+      "cannot_connect": "Kan de server niet bereiken",
+      "no_vehicles": "Aan dit account is geen voertuig gekoppeld",
+      "unknown": "Onverwacht antwoord van de server, zie het logboek"
+    },
+    "abort": {
+      "already_configured": "Dit account is al ingesteld",
+      "reauth_successful": "Opnieuw ingelogd"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Verversinterval",
+          "enable_controls": "Bediening inschakelen",
+          "mode_duration": "Duur van garage- en transportmodus"
+        },
+        "data_description": {
+          "enable_controls": "Voegt een lokaliseerknop en schakelaars voor garage- en transportmodus toe. Die nemen contact op met de auto en kunnen sms-tegoed gebruiken. Zolang zo'n modus aan staat, worden diefstalalarmen onderdrukt."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "engine": {
+        "name": "Motor"
+      },
+      "theft": {
+        "name": "Diefstal"
+      },
+      "engine_lock": {
+        "name": "Startblokkering"
+      },
+      "garage_mode": {
+        "name": "Garagemodus"
+      },
+      "transport_mode": {
+        "name": "Transportmodus"
+      },
+      "protection_off": {
+        "name": "Beveiliging opgeschort"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Nu lokaliseren"
+      }
+    },
+    "event": {
+      "alert": {
+        "name": "Melding",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "theft_alert": "Diefstalalarm",
+              "theft_declared": "Diefstal gemeld",
+              "intrusion": "Inbraak",
+              "unauthorised_movement": "Onbevoegde verplaatsing",
+              "ignition_on": "Contact aan",
+              "device_tampering": "Sabotage van het apparaat",
+              "gps_tampering": "Sabotage van de gps-antenne",
+              "gsm_jamming": "Gsm-storing door jammer",
+              "crash": "Aanrijding gedetecteerd",
+              "panic_button": "Paniekknop",
+              "speed_limit_exceeded": "Snelheidslimiet overschreden",
+              "geofence_entered": "Gebied binnengereden",
+              "geofence_left": "Gebied verlaten",
+              "vehicle_battery_low": "Autoaccu bijna leeg",
+              "backup_battery_low": "Noodaccu bijna leeg",
+              "driver_card_battery_low": "Batterij bestuurderskaart bijna leeg",
+              "device_health": "Statuscontrole van het apparaat",
+              "garage_mode_still_on": "Garagemodus nog aan",
+              "transport_mode_still_on": "Transportmodus nog aan",
+              "special_mode_still_on": "Speciale modus nog aan",
+              "protection_still_off": "Beveiliging nog uit",
+              "arm_command_expired": "Inschakelen mislukt",
+              "disarm_command_expired": "Uitschakelen mislukt",
+              "personal_code": "Persoonlijke code verstuurd",
+              "welcome": "Welkomstbericht",
+              "other": "Overig"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "protection": {
+        "name": "Beveiliging",
+        "state": {
+          "set": "Ingeschakeld",
+          "unset": "Uitgeschakeld",
+          "arming": "Wordt ingeschakeld",
+          "disarming": "Wordt uitgeschakeld"
+        }
+      },
+      "vehicle_battery": {
+        "name": "Autoaccu"
+      },
+      "backup_battery": {
+        "name": "Noodaccu"
+      },
+      "mileage_raw": {
+        "name": "Kilometerstand (ruwe waarde)"
+      },
+      "gsm_signal": {
+        "name": "Gsm-signaal"
+      },
+      "last_contact": {
+        "name": "Laatste contact"
+      },
+      "position_time": {
+        "name": "Tijd van positie"
+      },
+      "last_alert": {
+        "name": "Laatste melding",
+        "state": {
+          "theft_alert": "Diefstalalarm",
+          "theft_declared": "Diefstal gemeld",
+          "intrusion": "Inbraak",
+          "unauthorised_movement": "Onbevoegde verplaatsing",
+          "ignition_on": "Contact aan",
+          "device_tampering": "Sabotage van het apparaat",
+          "gps_tampering": "Sabotage van de gps-antenne",
+          "gsm_jamming": "Gsm-storing door jammer",
+          "crash": "Aanrijding gedetecteerd",
+          "panic_button": "Paniekknop",
+          "speed_limit_exceeded": "Snelheidslimiet overschreden",
+          "geofence_entered": "Gebied binnengereden",
+          "geofence_left": "Gebied verlaten",
+          "vehicle_battery_low": "Autoaccu bijna leeg",
+          "backup_battery_low": "Noodaccu bijna leeg",
+          "driver_card_battery_low": "Batterij bestuurderskaart bijna leeg",
+          "device_health": "Statuscontrole van het apparaat",
+          "garage_mode_still_on": "Garagemodus nog aan",
+          "transport_mode_still_on": "Transportmodus nog aan",
+          "special_mode_still_on": "Speciale modus nog aan",
+          "protection_still_off": "Beveiliging nog uit",
+          "arm_command_expired": "Inschakelen mislukt",
+          "disarm_command_expired": "Uitschakelen mislukt",
+          "personal_code": "Persoonlijke code verstuurd",
+          "welcome": "Welkomstbericht",
+          "other": "Overig"
+        }
+      },
+      "last_trip_end": {
+        "name": "Laatste rit beëindigd"
+      },
+      "last_trip_distance": {
+        "name": "Laatste rit afstand"
+      },
+      "last_trip_duration": {
+        "name": "Laatste rit duur"
+      },
+      "last_trip_top_speed": {
+        "name": "Laatste rit topsnelheid"
+      }
+    },
+    "switch": {
+      "garage_mode_switch": {
+        "name": "Garagemodus"
+      },
+      "transport_mode_switch": {
+        "name": "Transportmodus"
+      }
+    }
+  },
+  "exceptions": {
+    "car_offline": {
+      "message": "Het apparaat in de auto is offline. Zet eerst de motor aan."
+    },
+    "quota_exceeded": {
+      "message": "Het sms-tegoed is op"
+    },
+    "command_failed": {
+      "message": "De opdracht is mislukt: {error}"
+    }
+  }
+}

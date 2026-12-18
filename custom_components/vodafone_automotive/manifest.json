@@ -1,0 +1,13 @@
+{
+  "domain": "vodafone_automotive",
+  "name": "Vodafone Automotive (My Connected Vehicle)",
+  "codeowners": ["@jce200"],
+  "config_flow": true,
+  "documentation": "https://github.com/jce200/ha-vodafone-automotive",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jce200/ha-vodafone-automotive/issues",
+  "loggers": ["custom_components.vodafone_automotive"],
+  "requirements": [],
+  "version": "0.3.0"
+}
