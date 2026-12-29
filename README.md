@@ -33,7 +33,7 @@ An **unofficial** Home Assistant integration for vehicles with a Vodafone Automo
 Go to **Settings > Devices & services > Add integration**, choose **Vodafone Automotive**
 and log in with the same user name and password as in the app.
 
-Tested with Home Assistant 2026.10.4 and 2026.12.2.
+Tested with Home Assistant 2026.10.4, 2026.12.2 and 2026.12.4.
 
 ## What you get
 
@@ -56,6 +56,43 @@ shows the mileage, so its unit is unknown.
 Alert types include `theft_alert`, `intrusion`, `unauthorised_movement`, `ignition_on`,
 `device_tampering`, `gsm_jamming`, `geofence_entered`, `geofence_left`,
 `vehicle_battery_low` and `backup_battery_low`.
+
+## On your dashboard
+
+The examples use `my_car`; replace it with the name of your vehicle. You find the real
+names under **Settings > Devices & services > Vodafone Automotive**.
+
+**The car on a map.** Edit a dashboard, choose **Add card > Map** and pick the device
+tracker of the vehicle. Or paste this into a manual card:
+
+```yaml
+type: map
+entities:
+  - device_tracker.my_car
+default_zoom: 15
+```
+
+**The details in a list.**
+
+```yaml
+type: entities
+title: Car
+entities:
+  - device_tracker.my_car
+  - binary_sensor.my_car_engine
+  - sensor.my_car_protection
+  - sensor.my_car_vehicle_battery
+  - sensor.my_car_position_time
+  - sensor.my_car_last_contact
+  - sensor.my_car_last_trip_ended
+  - sensor.my_car_last_trip_distance
+```
+
+Keep *Position time* or *Last contact* on the card: they tell you how old the rest is.
+
+**Your own picture.** The map and the cards show a standard icon. Under
+[Options](#options) you can set a picture per vehicle instead, for example a photo of
+the car or the logo of its make.
 
 ## How fresh is the data?
 
@@ -89,15 +126,22 @@ What the integration does about that:
   contact the car and can use SMS credit. While garage or transport mode is on, theft
   alarms are suppressed.
 - **Duration of garage and transport mode**: 60 minutes by default, as in the app.
+- **Picture per vehicle**: empty by default. Shown on the map and in cards instead of
+  the standard icon. Enter a web address, or the path of a file on your Home Assistant.
+  For a file: put it in the folder `www` of the configuration folder and enter
+  `/local/` followed by its name, so `www/car.png` becomes `/local/car.png`. If you had
+  to create the folder `www`, restart Home Assistant once.
 
 Engine lock, door lock, horn and arming or disarming the protection are deliberately
 **not** included.
 
-## Example automation
+## Example automation: a theft alert on your phone
 
-The entity name depends on your vehicle.
+The entity name depends on your vehicle. Replace `notify.notify` with the action of
+your phone, such as `notify.mobile_app_my_phone`, to choose who gets the message.
 
 ```yaml
+alias: Car alert
 triggers:
   - trigger: state
     entity_id: event.my_car_alert
@@ -113,6 +157,14 @@ actions:
       message: "Car: {{ trigger.to_state.attributes.event_type }}"
 ```
 
+## More about the vehicle (Dutch licence plates)
+
+Home Assistant has its own **RDW** integration for vehicles registered in the
+Netherlands. It asks for the licence plate and adds the APK expiration date, the date the
+vehicle was registered to its current owner, and whether it is insured and has a pending
+recall. Add it under **Settings > Devices & services > Add integration > RDW**. It is
+separate from this integration and needs nothing from it.
+
 ## Privacy and diagnostics
 
 - Your user name and password are stored by Home Assistant in the config entry and are
@@ -122,6 +174,8 @@ actions:
   only, and stops for good after one refusal.
 - **Download diagnostics** contains states and timestamps. It contains no position, plate,
   VIN, contract number or credentials, so it is safe to attach to an issue.
+- A picture you set as a web address is loaded by your browser from that address.
+  Diagnostics only say how many pictures are set, not where they are.
 
 ## Reporting a problem
 

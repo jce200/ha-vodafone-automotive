@@ -7,6 +7,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 
+from .const import CONF_PICTURES
 from .coordinator import VodafoneConfigEntry
 
 
@@ -16,7 +17,10 @@ async def async_get_config_entry_diagnostics(
     """Return diagnostics."""
     coordinator = entry.runtime_data
     return {
-        "options": dict(entry.options),
+        "options": {
+            **entry.options,
+            CONF_PICTURES: len(entry.options.get(CONF_PICTURES, {})),
+        },
         "last_update_success": coordinator.last_update_success,
         "now": dt_util.utcnow(),
         "smi_account": coordinator.client.smi_account,

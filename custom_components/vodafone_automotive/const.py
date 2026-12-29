@@ -6,6 +6,7 @@ DOMAIN: Final = "vodafone_automotive"
 
 CONF_ENABLE_CONTROLS: Final = "enable_controls"
 CONF_MODE_DURATION: Final = "mode_duration"
+CONF_PICTURES: Final = "pictures"
 CONF_SCAN_INTERVAL: Final = "scan_interval"
 
 DEFAULT_SCAN_INTERVAL: Final = 5  # minutes

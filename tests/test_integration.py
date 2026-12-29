@@ -518,12 +518,94 @@ async def test_options_enable_controls(hass, cloud):
     flow = await hass.config_entries.options.async_init(entry.entry_id)
     await hass.config_entries.options.async_configure(
         flow["flow_id"],
-        {"scan_interval": 10, "enable_controls": True, "mode_duration": 90},
+        {
+            "scan_interval": 10,
+            "enable_controls": True,
+            "mode_duration": 90,
+            "pictures": {},
+        },
     )
     await hass.async_block_till_done()
     assert entry.state is ConfigEntryState.LOADED
     assert len(hass.states.async_entity_ids("switch")) == 2
     assert entry.runtime_data.update_interval == timedelta(minutes=10)
+
+
+async def set_options(hass, entry, **pictures):
+    flow = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        flow["flow_id"],
+        {
+            "scan_interval": 5,
+            "enable_controls": False,
+            "mode_duration": 60,
+            "pictures": pictures,
+        },
+    )
+    await hass.async_block_till_done()
+    return result
+
+
+async def test_picture_per_vehicle(hass, cloud):
+    entry = await start(hass)
+    tracker = "device_tracker.bmw_1_series"
+    assert "entity_picture" not in hass.states.get(tracker).attributes
+    (contract_id,) = entry.runtime_data.data
+
+    flow = await hass.config_entries.options.async_init(entry.entry_id)
+    fields = flow["data_schema"].schema["pictures"].schema.schema
+    assert [str(field) for field in fields] == ["BMW 1 SERIES"]
+    await hass.config_entries.options.async_configure(
+        flow["flow_id"],
+        {
+            "scan_interval": 5,
+            "enable_controls": False,
+            "mode_duration": 60,
+            "pictures": {"BMW 1 SERIES": " /local/bmw.png "},
+        },
+    )
+    await hass.async_block_till_done()
+    assert entry.options["pictures"] == {contract_id: "/local/bmw.png"}
+    assert hass.states.get(tracker).attributes["entity_picture"] == "/local/bmw.png"
+
+    # the stored picture is offered again, and an empty field removes it
+    flow = await hass.config_entries.options.async_init(entry.entry_id)
+    (field,) = flow["data_schema"].schema["pictures"].schema.schema
+    assert field.description == {"suggested_value": "/local/bmw.png"}
+    hass.config_entries.options.async_abort(flow["flow_id"])
+    await set_options(hass, entry)
+    assert entry.options["pictures"] == {}
+    assert "entity_picture" not in hass.states.get(tracker).attributes
+
+
+@pytest.mark.parametrize(
+    "picture", ["javascript:alert(1)", "bmw.png", "//example.com/bmw.png"]
+)
+async def test_picture_must_be_a_path_or_web_address(hass, cloud, picture):
+    entry = await start(hass, pictures={})
+    result = await set_options(hass, entry, **{"BMW 1 SERIES": picture})
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "invalid_picture"}
+    assert entry.options == {"pictures": {}}
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        {
+            "scan_interval": 5,
+            "enable_controls": False,
+            "mode_duration": 60,
+            "pictures": {"BMW 1 SERIES": "https://example.com/bmw.png"},
+        },
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
+    assert list(entry.options["pictures"].values()) == ["https://example.com/bmw.png"]
+
+
+async def test_picture_address_stays_out_of_diagnostics(hass, cloud):
+    entry = await start(hass, pictures={"1": "https://example.com/SECRET.png"})
+    diagnostics = await async_get_config_entry_diagnostics(hass, entry)
+    assert diagnostics["options"] == {"pictures": 1}
+    assert "SECRET" not in str(diagnostics)
 
 
 async def test_garage_mode(hass, cloud):

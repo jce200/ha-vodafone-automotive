@@ -38,8 +38,17 @@
         },
         "data_description": {
           "enable_controls": "Adds a locate button and switches for garage and transport mode. These contact the car and can use SMS credit. While such a mode is on, theft alarms are suppressed."
+        },
+        "sections": {
+          "pictures": {
+            "name": "Picture per vehicle",
+            "description": "Shown on the map and in cards instead of the standard icon. Enter a web address, or the path of a file on this Home Assistant: /local/car.png is the file car.png in the folder www of the configuration. Leave a field empty for no picture."
+          }
         }
       }
+    },
+    "error": {
+      "invalid_picture": "A picture must be a web address (https://...) or a path that starts with /, such as /local/car.png"
     }
   },
   "entity": {

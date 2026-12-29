@@ -8,6 +8,7 @@ from homeassistant.components.device_tracker import TrackerEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
+from .const import CONF_PICTURES
 from .coordinator import VodafoneConfigEntry
 from .entity import VodafoneEntity
 
@@ -31,6 +32,12 @@ class VodafoneTracker(VodafoneEntity, TrackerEntity):
     """Where the vehicle was last seen."""
 
     _attr_name = None
+
+    @property
+    def entity_picture(self) -> str | None:
+        """Picture chosen in the options, shown on the map and in cards."""
+        pictures = self.coordinator.config_entry.options.get(CONF_PICTURES, {})
+        return pictures.get(self._contract_id)
 
     @property
     def latitude(self) -> float | None:

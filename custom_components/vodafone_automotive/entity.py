@@ -5,8 +5,15 @@ from __future__ import annotations
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .api import Contract
 from .const import DOMAIN
 from .coordinator import Vehicle, VodafoneCoordinator
+
+
+def vehicle_name(contract: Contract) -> str:
+    """How a vehicle is called in Home Assistant."""
+    name = " ".join(part for part in (contract.maker, contract.model) if part)
+    return name or "Connected vehicle"
 
 
 class VodafoneEntity(CoordinatorEntity[VodafoneCoordinator]):
@@ -23,12 +30,11 @@ class VodafoneEntity(CoordinatorEntity[VodafoneCoordinator]):
         self._attr_unique_id = f"{contract_id}_{key}"
         self._attr_translation_key = key
         contract = coordinator.data[contract_id].contract
-        name = " ".join(part for part in (contract.maker, contract.model) if part)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, contract_id)},
             manufacturer=contract.maker or "Vodafone Automotive",
             model=contract.model,
-            name=name or "Connected vehicle",
+            name=vehicle_name(contract),
         )
 
     @property

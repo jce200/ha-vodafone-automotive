@@ -38,8 +38,17 @@
         },
         "data_description": {
           "enable_controls": "Voegt een lokaliseerknop en schakelaars voor garage- en transportmodus toe. Die nemen contact op met de auto en kunnen sms-tegoed gebruiken. Zolang zo'n modus aan staat, worden diefstalalarmen onderdrukt."
+        },
+        "sections": {
+          "pictures": {
+            "name": "Afbeelding per voertuig",
+            "description": "Te zien op de kaart en in kaarten op het dashboard, in plaats van het standaardicoon. Vul een webadres in, of het pad van een bestand op deze Home Assistant: /local/auto.png is het bestand auto.png in de map www van de configuratie. Laat een veld leeg voor geen afbeelding."
+          }
         }
       }
+    },
+    "error": {
+      "invalid_picture": "Een afbeelding moet een webadres zijn (https://...) of een pad dat met / begint, zoals /local/auto.png"
     }
   },
   "entity": {
